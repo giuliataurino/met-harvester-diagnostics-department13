@@ -134,7 +134,7 @@ html{scroll-padding-top:56px}
  <a class="l" href="#metadata">Metadata mapping</a><a class="l" href="#semantics">Semantic mapping</a><a class="l" href="#tools">Tools</a><a class="l" href="#method">Data &amp; method</a><a class="l totop" href="#top">↑ Top</a>
 </div></nav>
 <header class="hero" id="top"><div class="wrap">
- <h1>The Met's Greek and Roman Art, record by record and word by word</h1>
+ <h1>How the Met describes its Greek and Roman Art</h1>
  <p class="lede">How the Perseus Art &amp; Archaeology graph maps the Metropolitan Museum's department 13, and what the department's own descriptions say about its <b id="hN"></b> objects. The figures below come from running the project's record model and staging code on every object.</p>
  <div class="meander" aria-hidden="true"></div>
  <div class="pipe" id="pipe" role="list" aria-label="Metadata pipeline"></div>
@@ -143,23 +143,23 @@ html{scroll-padding-top:56px}
 
 <section class="s" id="metadata"><div class="wrap">
  <div class="intro"><div><p class="kicker">Part 1</p><h2>Metadata mapping: from a Met record to the staging graph</h2></div>
-  <p>Each Met record passes through the project's record model and staging mapping, which turn 58 API fields into staging triples and link culture, object type and material to the Getty Art &amp; Architecture Thesaurus (AAT). This is what the harvester diagnostics show for one object at a time, here for the whole department.</p></div>
+  <p>Each Met record passes through the project's record model and staging mapping. The mapping turns the 58 API fields into staging triples (statements such as "this object is made of marble") and links culture, object type and material to the Getty Art &amp; Architecture Thesaurus (AAT). The harvester diagnostics show this for one object at a time; this part shows it for the whole department.</p></div>
  <div class="grid2">
   <div class="card"><h3>Which fields reach the staging graph</h3><p class="note">Share of objects with each field filled (bar), and with the staging property it maps to (dark). A gap between the two means a filled field produced no triple.</p><div class="bars" id="fieldBars"></div></div>
   <div class="card"><h3>Links to shared vocabularies</h3><div class="bars" id="aatBars"></div>
    <p class="note" id="aatNote"></p>
    <h3 style="margin-top:8px">Triples per object</h3><div class="bars" id="hist"></div><p class="note" id="histNote"></p></div>
  </div>
- <div class="card"><h3>What the object-type lookup really does</h3><p class="note">The staging code looks a name up in the AAT table by exact match, then by the first key found anywhere inside it. Replayed on every object name:</p><div class="bars" id="typeBars"></div>
+ <div class="card"><h3>How the object-type lookup behaves</h3><p class="note">The staging code looks up each object name in the AAT table: first the whole name, then the first table entry found anywhere inside it. The result for every object name:</p><div class="bars" id="typeBars"></div>
   <p class="note">Examples: "Statuette of a woman" becomes <i>statue</i>; "Column-krater" the generic <i>krater</i>; "Kylix, eye-cup" <i>cup</i>, because <code>cup</code> comes first in the table; the coin "As" becomes <i>vase</i>.</p></div>
- <h3>Issues found in the mapping</h3>
+ <h3>Findings</h3>
  <div class="grid2" id="issues"></div>
  <div class="cta"><a class="btn p" href="docs/diagnostics.html" >Inspect any object in the diagnostics →</a><a class="btn g" href="docs/semantic-analysis.html" style="color:var(--ink);border-color:var(--line)">Full metadata audit →</a></div>
 </div></section>
 
 <section class="s" id="semantics"><div class="wrap">
  <div class="intro"><div><p class="kicker">Part 2</p><h2>Semantic mapping: what the descriptions say about the objects</h2></div>
-  <p>Seven fields describe the object in words: title, object name, medium, culture, period, date and subject tags. Read closely, they carry more structure than the graph keeps: a title names a material, a shape, a fragment and what is shown; a gloss translates a Greek shape into English; tags name what is depicted.</p></div>
+  <p>Seven fields describe the object in words: title, object name, medium, culture, period, date and subject tags. This part reads them closely. A title usually names a material, a shape, whether the object is a fragment, and what it shows; a bracketed gloss translates a Greek shape name into English; subject tags name what is depicted. Most of this is not kept in the staging graph.</p></div>
  <div class="card scroll"><h3>The descriptive fields</h3><table id="nlTable"></table></div>
 
  <h3>Anatomy of a title</h3>
@@ -168,7 +168,7 @@ html{scroll-padding-top:56px}
   <div class="card"><p class="note">Share of the department's titles that carry each role:</p><div class="bars" id="roleBars"></div></div>
  </div>
  <div class="grid2">
-  <div class="card"><h3>The ways titles are built</h3><p class="note">Combinations of roles, most frequent first. A few templates cover most of the department.</p><div class="bars" id="patternBars"></div></div>
+  <div class="card"><h3>The ways titles are built</h3><p class="note">Combinations of roles, most frequent first. A few patterns cover most of the department's titles.</p><div class="bars" id="patternBars"></div></div>
   <div class="card"><h3>What the titles say is shown</h3><div id="shown"></div></div>
  </div>
 
@@ -183,7 +183,7 @@ html{scroll-padding-top:56px}
  </div>
  <div class="card"><h3>Culture against period</h3><p class="note">Objects for the most common cultures (first two levels) and periods, periods in date order. Darker means more objects. Read along a row to see when a culture's objects are dated; down a column to see which cultures fill a period.</p><div class="scroll"><table class="heat" id="cpHeat"></table></div></div>
 
- <div class="card"><h3>Shape families</h3><p class="note">Object names grouped by their last word, the head of the name. <span class="pill c">AAT</span> marks names the project's AAT table knows exactly; the rest fall back on a substring match or nothing.</p><div class="fam" id="fam"></div></div>
+ <div class="card"><h3>Shape families</h3><p class="note">Object names grouped by their last word ("neck-amphora" under amphora). <span class="pill c">AAT</span> marks names that are in the project's AAT table as written; the others get a partial match or no term.</p><div class="fam" id="fam"></div></div>
 
  <h3>Which subjects appear together</h3>
  <div class="side">
@@ -191,25 +191,25 @@ html{scroll-padding-top:56px}
   <div class="card"><p class="note" id="netNote"></p><div id="netPanel"><p class="note">Hover or click a subject to see what it appears with.</p></div></div>
  </div>
 
- <h3>The department's own vocabulary</h3>
+ <h3>Words used together</h3>
  <div class="side">
   <div class="fig" id="wmap"><canvas aria-label="Map of the department's vocabulary"></canvas><div class="tip" id="wTip" hidden></div></div>
   <div class="card"><p class="note" id="wNote"></p><div class="search"><input id="wq" type="search" placeholder="Find a word, e.g. krater, lion, gold" aria-label="Find a word"><button type="button" id="wgo">Find</button></div><div id="wPanel"></div><div class="legend" id="wLegend"></div></div>
  </div>
 
- <div class="card"><h3>Map a field by meaning</h3><p>For a finer view of one field, the interactive semantic map places every distinct value by meaning with a language model that runs in your browser, with search by meaning and nearest neighbours.</p>
+ <div class="card"><h3>Map a field by meaning</h3><p>To look at one field in more detail, the semantic map places every distinct value of that field by meaning, using a small language model that runs in your browser. You can search by meaning and see each value's nearest neighbours.</p>
   <div class="fields" id="mapFields"></div></div>
 </div></section>
 
 <section class="s" id="tools"><div class="wrap">
  <div class="intro"><div><p class="kicker">Tools</p><h2>Work with the data</h2></div><p>Everything runs in the browser; the diagnostics also run locally against the harvester's cache.</p></div>
  <div class="tools">
-  <a class="tool" href="docs/diagnostics.html"><h3>Harvester diagnostics</h3><p>Harvest, browse records, see each object's staging triples and AAT lookups, compare with the live API, coverage, Perseus matches.</p><span class="go">Open →</span></a>
-  <a class="tool" href="docs/fields.html"><h3>Field survey</h3><p>Coverage of every API field, documentation topology, and the descriptive fields that are candidates for semantic mapping.</p><span class="go">Open →</span></a>
-  <a class="tool" href="docs/vector-space.html"><h3>Vector space</h3><p>A faceted embedding of the department, tested by hiding a field and asking the space to recover it, with a map of every object.</p><span class="go">Open →</span></a>
+  <a class="tool" href="docs/diagnostics.html"><h3>Harvester diagnostics</h3><p>Harvest records, browse them, see each object's staging triples and AAT lookups, compare a record with the live API, check field coverage and Perseus matches.</p><span class="go">Open →</span></a>
+  <a class="tool" href="docs/fields.html"><h3>Field survey</h3><p>How often each API field is filled, which fields are filled together, and which descriptive fields are worth using for semantic mapping.</p><span class="go">Open →</span></a>
+  <a class="tool" href="docs/vector-space.html"><h3>Vector space</h3><p>A proposed way to turn each object's description into numbers so that similar objects sit close together, tested on the department, with a map of every object.</p><span class="go">Open →</span></a>
   <a class="tool" href="https://github.com/giuliataurino/paa_met_cross-collection_discovery"><h3>Related records ↗</h3><p>The companion repository: matches to Perseus, The Met on CONTENTdm, the Internet Archive and JSTOR, by information type.</p><span class="go">Open →</span></a>
   <a class="tool" href="docs/semantic-analysis.html"><h3>Metadata audit</h3><p>Object types, materials, culture, dates, makers and subjects for all objects, a survey of every field, and a browser over every object.</p><span class="go">Open →</span></a>
-  <a class="tool" href="docs/semantic-analysis.html#semantic-map"><h3>Semantic map</h3><p>Every value of a description field placed by meaning, with regions, search and nearest neighbours.</p><span class="go">Open →</span></a>
+  <a class="tool" href="docs/semantic-analysis.html#semantic-map"><h3>Semantic map</h3><p>Every value of a description field placed by meaning, with search and nearest neighbours.</p><span class="go">Open →</span></a>
   <a class="tool" href="docs/live.html"><h3>Live audit</h3><p>The same analysis on today's API records, with images, measurements and geography.</p><span class="go">Open →</span></a>
  </div>
 </div></section>
@@ -217,7 +217,7 @@ html{scroll-padding-top:56px}
 <footer id="method"><div class="wrap">
  <h3 style="color:var(--ink)">Data &amp; method</h3>
  <p id="src"></p>
- <p>Metadata mapping runs <code>met_harvester/models.py</code> and <code>met_harvester/staging.py</code> (copies of paa_graph_kb's) on each record converted from the CSV; the CSV has no image URLs, structured measurements or geography for this department, so those parts of the graph are not counted here. Title roles come from a rule-based parser; the vocabulary map places words by positive pointwise mutual information over the words of each object's title, object name, medium and tags, reduced with SVD and laid out with t-SNE; subject links use PMI over objects and a force-directed layout. Script: <code>analysis/site_data.py</code>; page: <code>analysis/build_site.py</code>.</p>
+ <p>Metadata mapping runs <code>met_harvester/models.py</code> and <code>met_harvester/staging.py</code> (copies of paa_graph_kb's) on each record converted from the CSV; the CSV has no image URLs, structured measurements or geography for this department, so those parts of the graph are not counted here. Title roles come from a rule-based parser; the map of words used together measures how much more often two words occur in the same object's title, object name, medium and tags than chance would predict (positive pointwise mutual information), reduces these figures to a few dimensions (SVD) and lays the words out on a plane (t-SNE); the subject network uses the same measure across objects, drawn with a force-directed layout. Script: <code>analysis/site_data.py</code>; page: <code>analysis/build_site.py</code>.</p>
  <p>Repository: <a href="https://github.com/giuliataurino/paa_met_semantic_mapping">giuliataurino/paa_met_semantic_mapping</a>. The Met's data is CC0.</p>
 </div></footer>
 <script type="application/json" id="D">__DATA__</script>
@@ -242,7 +242,7 @@ bars('aatBars',[['Material (Medium)',M.aat.materialAAT,pc(M.aat.materialAAT,N)],
  ...Object.entries(sub).map(([k,n])=>[`Subject links: ${({AAT:'AAT',IA:'Iconography Authority',ULAN:'ULAN'})[k]||k}`,n,fmt(n)])],N);
 $('aatNote').textContent=`Every subject link is written as stg:subjectAAT, including the ${fmt((sub.IA||0)+(sub.ULAN||0))} that are Iconography Authority or ULAN terms.`;
 const H=M.hist.filter(h=>h.n);bars('hist',H.map(h=>[`${h.lo}–${h.lo+4}`,h.n]));$('histNote').textContent=`10% of objects have ${M.triples_p10} triples or fewer, 10% have ${M.triples_p90} or more.`;
-const V=D.verdicts,VN={exact:'Exact match',ok:'Right term, inside a longer name',fragment:'Right shape, fragment typed as a whole object','less-specific-key-won':'A vaguer key won on table order','part-or-other':'A part or motif matched, not the object','wrong-inside-word':'Matched inside another word','wrong-reversed':'Short name found inside a key',none:'No term'};
+const V=D.verdicts,VN={exact:'Exact match',ok:'Right term, found inside a longer name',fragment:'Right shape, fragment typed as a whole object','less-specific-key-won':'A broader term, chosen because it comes first in the table','part-or-other':'A part or decoration matched, not the object','wrong-inside-word':'Matched inside another word','wrong-reversed':'A short name matched inside a longer term',none:'No term'};
 const VC={exact:'',ok:'',fragment:'o','less-specific-key-won':'','part-or-other':'','wrong-inside-word':'','wrong-reversed':'',none:'o'};
 bars('typeBars',['exact','ok','fragment','less-specific-key-won','part-or-other','wrong-inside-word','wrong-reversed','none'].filter(v=>V[v]).map(v=>[VN[v],V[v],`${fmt(V[v])}`,VC[v]]),N);
 $('issues').innerHTML=[
@@ -273,7 +273,7 @@ const CP=D.culture_period,mx=Math.max(...CP.cells.flat());
 $('cpHeat').innerHTML='<thead><tr><th></th>'+CP.periods.map(p=>`<th class="v">${esc(p)}</th>`).join('')+'</tr></thead><tbody>'+CP.cultures.map((c,i)=>`<tr><td>${esc(c)}</td>${CP.cells[i].map(v=>{const a=v?Math.round(10+80*Math.sqrt(v/mx)):0;return `<td class="h" style="background:color-mix(in srgb,var(--clay) ${a}%,transparent);color:${a>50?'#fff':'inherit'}">${v?fmt(v):''}</td>`}).join('')}</tr>`).join('')+'</tbody>';
 $('fam').innerHTML=D.families.map(f=>`<div><b>${esc(f.head)} <span class="note">${fmt(f.n)}</span></b><ul>${f.members.map(m=>`<li><span>${esc(m.m)} ${m.aat?'<span class="pill c">AAT</span>':''}</span><span class="note">${fmt(m.n)}</span></li>`).join('')}</ul></div>`).join('');
 // ---------- subject network (SVG)
-const NET=D.tag_network;$('netNote').innerHTML=`Of the ${NET.top} most frequent subject tags (on ${fmt(NET.tagged)} tagged objects), the ${NET.nodes.length} that appear together more often than chance. Lines join such pairs; colours are communities of subjects that keep company; size follows how many objects carry the subject.${NET.alone.length?`<br><br>Not strongly linked to another frequent subject: ${NET.alone.map(a=>esc(a.t)).join(', ')}.`:''}`;
+const NET=D.tag_network;$('netNote').innerHTML=`Of the ${NET.top} most frequent subject tags (on ${fmt(NET.tagged)} tagged objects), the ${NET.nodes.length} that appear together more often than chance. Lines join such pairs; colours mark groups of subjects that tend to appear together; size follows how many objects carry the subject.${NET.alone.length?`<br><br>Not strongly linked to another frequent subject: ${NET.alone.map(a=>esc(a.t)).join(', ')}.`:''}`;
 const adj=NET.nodes.map(()=>[]);NET.edges.forEach(e=>{adj[e.a].push([e.b,e.n,e.pmi]);adj[e.b].push([e.a,e.n,e.pmi])});
 function drawNet(){const box=$('net'),svg=box.querySelector('svg'),W=box.clientWidth,Hh=box.clientHeight;if(!W)return;
  const xs=NET.nodes.map(n=>n.x),ys=NET.nodes.map(n=>n.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pad=W<520?30:46;
@@ -292,7 +292,7 @@ $('net').addEventListener('mouseover',e=>{const g=e.target.closest('.nd');if(g)n
 $('net').addEventListener('focusin',e=>{const g=e.target.closest('.nd');if(g)netFocus(+g.dataset.i)});$('net').addEventListener('mouseleave',netReset);
 // ---------- vocabulary map (canvas)
 const WM=D.word_map,cv=$('wmap').querySelector('canvas'),ctx=cv.getContext('2d');let WW=0,WH=0,hov=-1,sel=-1,view={s:1,tx:0,ty:0};
-$('wNote').textContent=`${WM.words.length} words that recur across the department, placed so that words used in the same objects' titles, names, media and tags sit close together. Learned from the department itself, with no outside model. Colours are the 12 groups below; scroll to zoom, drag to move.`;
+$('wNote').textContent=`${WM.words.length} words that recur across the department. Words that appear in the same objects' titles, names, media and tags are placed close together. The map is computed from the department's records alone, without a language model. Colours are the 12 groups below; scroll to zoom, drag to move.`;
 $('wLegend').innerHTML=WM.clusters.map(c=>`<span><i style="background:${PAL[c.c%PAL.length]}"></i>${esc(c.label)}</span>`).join('');
 const wmax=Math.max(...WM.words.map(w=>w.n)),wr=w=>2.5+7*Math.sqrt(w.n/wmax);
 const WX=x=>(30+x*(WW-60))*view.s+view.tx,WY=y=>(30+(1-y)*(WH-60))*view.s+view.ty;
